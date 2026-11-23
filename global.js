@@ -90,7 +90,6 @@ document.addEventListener("DOMContentLoaded", function () {
                     <li><a href="nice-robus.html">Bahçe Kapısı Motorları</a></li>
                     <li><a href="nicebariyer.html">Kollu Bariyerler</a></li>
                     <li><a href="yanginkapilari.html">Yangın Dayanımlı Kapılar</a></li>
-                    <li><a href="kepenk.html">Otomatik Kepenkler</a></li>
                 </ul>
             </div>
 
