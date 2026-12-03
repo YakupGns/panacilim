@@ -709,3 +709,28 @@ body.menu-open .menu-btn .mb-o { display: none; }
 .toc a:hover { border-color: var(--blue-hi); background: rgba(127, 162, 255, .08); }
 .updated { margin-top: 1rem; font-size: .85rem; color: var(--text-3); }
 [id] { scroll-margin-top: calc(var(--header-h) + 1rem); }
+
+/* ---------- scroll moment: fire door closes itself ---------- */
+/* default (no JS, reduced motion): the door is shown closed */
+.firedoor { background: linear-gradient(180deg, #eef1f7 0%, #e2e7f1 100%); }
+.firedoor__frame { position: absolute; left: 25%; right: 25%; top: 17%; bottom: 13%; border: 9px solid #283350; border-bottom: 0; border-radius: 3px 3px 0 0; perspective: 1400px; }
+.firedoor__beyond { position: absolute; inset: 0; overflow: hidden; background:
+  radial-gradient(80% 40% at 50% 100%, rgba(255, 214, 150, .55), rgba(255, 214, 150, 0) 70%),
+  linear-gradient(180deg, #0d1838 0%, #1a2a5c 100%); }
+.firedoor__exit { position: absolute; left: 50%; top: 9%; translate: -50% 0; padding: .2rem .5rem; border-radius: 3px; background: #12a150; color: #fff; font: 800 .68rem/1 var(--f-display); letter-spacing: .04em; }
+.firedoor__leaf { position: absolute; inset: 0; transform-origin: 0 50%; background: linear-gradient(90deg, #e9b900 0%, #f4c400 12%, #f7cf1f 60%, #eebd00 100%); box-shadow: inset -2px 0 0 rgba(0, 0, 0, .12); will-change: transform; }
+.firedoor__leaf::before { content: ""; position: absolute; inset: 9% 13% 9% 13%; border: 1px solid rgba(60, 45, 0, .16); border-radius: 2px; }
+.firedoor__leaf::after { content: ""; position: absolute; inset: 0; background: #0a1430; opacity: var(--shade, 0); }
+.firedoor__bar { position: absolute; left: 14%; right: 9%; top: 51%; height: 10px; border-radius: 5px; background: linear-gradient(180deg, #e7ebf2, #8d97ab); box-shadow: 0 2px 3px rgba(10, 20, 48, .25); }
+.firedoor__seal { position: absolute; inset: -3px; border: 3px solid #ff7a1a; border-bottom: 0; opacity: 0; pointer-events: none; }
+.firedoor__closer { z-index: 1; position: absolute; left: 26%; top: 11%; width: 19%; height: 4.5%; border-radius: 4px; background: linear-gradient(180deg, #4a5677, #2c3654); }
+.firedoor__arm { position: absolute; left: 92%; top: 40%; width: 105%; height: 4px; border-radius: 2px; background: #3a4566; transform-origin: 0 50%; transform: rotate(var(--arm, 6deg)); }
+.firedoor__floor { position: absolute; left: 0; right: 0; bottom: 0; height: 13%; background: linear-gradient(180deg, #cfd6e4, #e6eaf2); }
+.firedoor .fire__stamp { z-index: 2; }
+
+/* ---------- scroll moment: service steps connect ---------- */
+.steps.is-live { position: relative; }
+.steps.is-live::before, .steps.is-live::after { content: ""; position: absolute; left: calc(1.3rem - 1px); top: var(--l-top, 0); width: 2px; height: var(--l-h, 0); background: var(--line); }
+.steps.is-live::after { background: var(--blue-hi); transform-origin: top; transform: scaleY(var(--p, 0)); }
+.steps.is-live li::before { position: relative; z-index: 1; background: var(--ink-2); transition: background-color var(--t) var(--ease), color var(--t) var(--ease), border-color var(--t) var(--ease); }
+.steps.is-live li.is-on::before { background: var(--blue); border-color: var(--blue); color: #fff; }

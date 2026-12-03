@@ -88,6 +88,48 @@
     }
   }
 
+  /* ---------- yangın kapısı: kaydırdıkça kapatıcıyla kendiliğinden kapanır ---------- */
+  var fd = document.querySelector("[data-firedoor]");
+  if (fd && hasGsap && window.ScrollTrigger && !reduce) {
+    var leaf = fd.querySelector(".firedoor__leaf");
+    var stamp = fd.querySelector(".fire__stamp");
+    var seal = fd.querySelector(".firedoor__seal");
+    var beyond = fd.querySelector(".firedoor__beyond");
+    var ftl = gsap.timeline({ scrollTrigger: { trigger: fd, start: "top 90%", end: "top 12%", scrub: .6 } });
+    ftl.fromTo(leaf, { rotationY: -74, "--shade": .28 }, { rotationY: 0, "--shade": 0, ease: "power2.in", duration: .58 }, .2)
+      .fromTo(fd, { "--arm": "34deg" }, { "--arm": "6deg", ease: "power2.in", duration: .58 }, .2)
+      .fromTo(beyond, { filter: "brightness(1.15)" }, { filter: "brightness(.55)", ease: "none", duration: .58 }, .2)
+      .fromTo(seal, { opacity: 0 }, { opacity: 1, duration: .06 }, .78)
+      .to(seal, { opacity: .35, duration: .16 }, .84)
+      .fromTo(stamp, { scale: .7, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, ease: "back.out(1.6)", duration: .16 }, .8);
+  }
+
+  /* ---------- servis adımları: kaydırdıkça çizgi adımları birbirine bağlar ---------- */
+  if (hasGsap && window.ScrollTrigger && !reduce) {
+    [].forEach.call(document.querySelectorAll(".steps"), function (ol) {
+      var lis = ol.querySelectorAll("li");
+      if (lis.length < 2) return;
+      function measure() {
+        var c = parseFloat(getComputedStyle(lis[0]).paddingTop) + parseFloat(getComputedStyle(lis[0], "::before").height) / 2;
+        var top = lis[0].offsetTop + c, end = lis[lis.length - 1].offsetTop + c;
+        ol.style.setProperty("--l-top", top + "px");
+        ol.style.setProperty("--l-h", (end - top) + "px");
+      }
+      ol.classList.add("is-live");
+      measure();
+      window.addEventListener("resize", measure);
+      ScrollTrigger.create({
+        trigger: ol, start: "top 72%", end: "bottom 58%", scrub: .4,
+        onRefresh: measure,
+        onUpdate: function (self) {
+          var p = self.progress;
+          ol.style.setProperty("--p", p.toFixed(3));
+          for (var i = 0; i < lis.length; i++) lis[i].classList.toggle("is-on", p >= i / (lis.length - 1) - .01);
+        }
+      });
+    });
+  }
+
   /* ---------- hero girişi: bir kez, yüklemede ---------- */
   if (hasGsap && !reduce) {
     var enter = document.querySelectorAll("[data-enter]");

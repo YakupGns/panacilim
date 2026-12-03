@@ -428,7 +428,7 @@
         var tl = gsap.timeline({
           scrollTrigger: {
             trigger: host, start: "top top", end: "+=90%",
-            pin: true, scrub: .7, anticipatePin: 1,
+            pin: true, scrub: .7, anticipatePin: 1, refreshPriority: 1,
             onUpdate: function (self) { st.p = self.progress; wake(); }
           }
         });
@@ -437,6 +437,9 @@
           .to(copy, { autoAlpha: 0, y: -40, ease: "power1.in", duration: .2 }, .3)
           .to(stage, { autoAlpha: 0, ease: "power1.in", duration: .14 }, .86)
           .to({}, { duration: .0001 }, 1);
+        /* three.js loads late: the pin refreshes first (refreshPriority) so triggers
+           created earlier by site.js are measured below its spacer */
+        ScrollTrigger.refresh();
         /* giriş: ışıklar yanar, kamera yaklaşır, kapı bir kez selam verir */
         gsap.to(st, { intro: 1, duration: 2.4, ease: "expo.out", delay: .15, onUpdate: wake });
         gsap.timeline({ delay: 1.5 }).to(st, { greet: .22, duration: .9, ease: "power2.out", onUpdate: wake })
