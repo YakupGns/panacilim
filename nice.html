@@ -1,87 +1,106 @@
 <!DOCTYPE html>
-<html lang="tr">
-
+<html lang="tr" class="no-js">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nice | Panaçılım Yapı Otomasyon</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nice Bahçe Kapısı Motoru ve Bariyer | Panaçılım</title>
+<meta name="description" content="Nice Robus bahçe kapısı motorları ve Wide / Bar kollu bariyerler. Resmî yetkili bayi ve servis.">
+<meta name="theme-color" content="#050a18">
+<meta property="og:title" content="Nice Bahçe Kapısı Motoru ve Bariyer | Panaçılım">
+<meta property="og:description" content="Nice Robus bahçe kapısı motorları ve Wide / Bar kollu bariyerler. Resmî yetkili bayi ve servis.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&amp;family=Inter:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script defer src="vendor/gsap.min.js"></script>
+<script defer src="vendor/ScrollTrigger.min.js"></script>
+<script defer src="assets/site.js"></script>
 </head>
-
-<body>
-
-    <div id="header-alani"></div>
-
-    <section class="sayfa-baslik-alani">
-        <div class="container">
-            <h1>Nice Otomasyon Sistemleri</h1>
-            <p><a href="index.html">Markalar</a> > Nice</p>
-        </div>
-    </section>
-
-    <section class="icerik-alani">
-        <div class="container" style="text-align: center;">
-
-            <div class="yetkili-rozeti">
-                <h2
-                    style="font-size: 18px; margin: 0; color: #333; display: flex; align-items: center; justify-content: center; gap: 10px;">
-                    <i class="fa-solid fa-certificate" style="color: var(--ana-renk); font-size: 24px;"></i>
-                    Panaçılım Yapı, Nice Resmî Yetkili Bayi ve Servisidir.
-                </h2>
-            </div>
-
-            <div style="margin-bottom: 40px;">
-                <h3 style="font-size: 28px; color: #333; margin-bottom: 10px;">Çözüm Grubunu Seçin</h3>
-                <p style="color: #666;">Bahçe kapısı motorları ve bariyer sistemlerinde İtalyan teknolojisi.</p>
-            </div>
-
-            <div class="kartlar-grid"
-                style="grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 40px; align-items: start; text-align: center;">
-
-                <a href="nice-robus.html" class="kart">
-                    <div class="ikon"><i class="fa-solid fa-gears"></i></div>
-                    <h3>Nice ROBUS Serisi</h3>
-                    <p>Yana Kayar Kapı Motoru</p>
-                    <p style="margin-bottom: 20px; color: #666;">Yoğun kullanım için geliştirilmiş, akıllı ve sessiz
-                        motor serisi.</p>
-
-                    <ul style="text-align: left; margin: 20px 0; font-size: 14px; color: #666;">
-                        <li><i class="fa-solid fa-check" style="color:#777"></i> BlueBUS Teknolojisi</li>
-                        <li><i class="fa-solid fa-check" style="color:#777"></i> Engel Tanıma Sistemi</li>
-                        <li><i class="fa-solid fa-check" style="color:#777"></i> 400kg - 1000kg Seçenekleri</li>
-                    </ul>
-                    <span class="btn btn-mavi" style="width: 100%;">Robus'u İncele <i
-                            class="fa-solid fa-arrow-right"></i></span>
-                </a>
-
-                <a href="nicebariyer.html" class="kart">
-                    <div class="ikon"><i class="fa-solid fa-road"></i></div>
-                    <h3>Nice Bariyerler</h3>
-                    <p>Site ve Otopark Girişleri</p>
-                    <p style="margin-bottom: 20px; color: #666;">Hızlı açılan Wide ve Bar serisi kollu bariyer
-                        sistemleri.</p>
-                    <ul style="text-align: left; margin: 20px 0; font-size: 14px; color: #666;">
-                        <li><i class="fa-solid fa-check" style="color:#777"></i> 3m - 9m Kol Uzunluğu</li>
-                        <li><i class="fa-solid fa-check" style="color:#777"></i> LED Aydınlatmalı Kol</li>
-                        <li><i class="fa-solid fa-check" style="color:#777"></i> HGS/OGS Uyumlu</li>
-                    </ul>
-                    <span class="btn btn-mavi" style="width: 100%;">Bariyerleri İncele <i
-                            class="fa-solid fa-arrow-right"></i></span>
-                </a>
-
-            </div>
-
-
-        </div>
-        </div>
-
-        </div>
-    </section>
-
-    <div id="footer-alani"></div>
-    <script src="global.js"></script>
+<body class="" data-page="nice">
+<a class="skip" href="#icerik">İçeriğe geç</a>
+<header class="hdr" id="hdr">
+<div class="wrap hdr__in">
+<a class="brand" href="index.html" aria-label="Panaçılım Yapı Otomasyon, anasayfa"><img src="img/logo.png" alt="Panaçılım Yapı Otomasyon" width="213" height="60"></a>
+<nav class="nav" aria-label="Ana menü"><a href="urunler.html">Ürünler</a><a href="markalar.html" aria-current="page">Markalar</a><a href="teknikservis.html">Teknik Servis</a><a href="kurumsal.html">Kurumsal</a><a href="referanslar.html">Referanslar</a><a href="iletisim.html">İletişim</a></nav>
+<a class="btn btn--wa hdr__cta" href="https://wa.me/905532092445?text=Merhaba%2C%20Nice%20bah%C3%A7e%20kap%C4%B1s%C4%B1%20motoru%20/%20bariyer%20i%C3%A7in%20teklif%20almak%20istiyorum." target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.030-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.450 4.44-9.880 9.89-9.880 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41z"/></svg>Teklif al</a>
+<button class="menu-btn" type="button" aria-controls="mnav" aria-expanded="false" aria-label="Menüyü aç"><span class="mb-o"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span><span class="mb-x"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg></span></button>
+</div>
+</header>
+<nav class="mnav" id="mnav" aria-label="Mobil menü">
+<a class="mnav__big" href="index.html">Anasayfa<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></a>
+<a class="mnav__big" href="urunler.html">Ürünler<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></a><a class="mnav__big" href="markalar.html" aria-current="page">Markalar<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></a><a class="mnav__big" href="teknikservis.html">Teknik Servis<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></a><a class="mnav__big" href="kurumsal.html">Kurumsal<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></a><a class="mnav__big" href="referanslar.html">Referanslar<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></a><a class="mnav__big" href="iletisim.html">İletişim<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></a>
+<div class="mnav__sub"><a href="manusa.html">Otomatik kapılar</a><a href="nice-robus.html">Bahçe kapısı motorları</a><a href="nicebariyer.html">Kollu bariyerler</a><a href="yanginkapilari.html">Yangın kapıları</a><a href="manusa.html">Manusa</a><a href="nice.html">Nice</a><a href="ninz.html">Ninz</a><a href="ninz-aksesuar.html">Kapı aksesuarları</a></div>
+<div class="mnav__foot">
+<a class="btn btn--wa" href="https://wa.me/905532092445?text=Merhaba%2C%20Nice%20bah%C3%A7e%20kap%C4%B1s%C4%B1%20motoru%20/%20bariyer%20i%C3%A7in%20teklif%20almak%20istiyorum." target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.030-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.450 4.44-9.880 9.89-9.880 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41z"/></svg>WhatsApp'tan teklif al</a>
+<a class="btn btn--line" href="tel:+902164711222"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Ara: 0216 471 12 22</a>
+<p>Ferhatpaşa Mah. 9. Sok. No: 17/A, Ataşehir / İSTANBUL</p>
+</div>
+</nav>
+<main id="icerik">
+<section class="phero" data-enter>
+<div class="wrap phero__grid">
+<div><nav class="crumbs" aria-label="Sayfa yolu"><a href="index.html">Anasayfa</a><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg><a href="markalar.html">Markalar</a><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg><span aria-current="page">Nice</span></nav><h1>Nice bahçe ve otopark otomasyonu</h1><p class="lead">İtalyan Nice bahçe kapısı motorları ve kollu bariyerler. Satış, montaj, kumanda tanıtma ve anakart tamiri.</p><div class="chips"><span class="chip"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Resmî yetkili bayi ve servis</span></div><div class="btn-row"><a class="btn btn--wa btn--lg" href="https://wa.me/905532092445?text=Merhaba%2C%20Nice%20bah%C3%A7e%20kap%C4%B1s%C4%B1%20motoru%20/%20bariyer%20i%C3%A7in%20teklif%20almak%20istiyorum." target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.030-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.450 4.44-9.880 9.89-9.880 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41z"/></svg>WhatsApp'tan teklif al</a><a class="btn btn--line btn--lg" href="tel:+902164711222"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Ara: 0216 471 12 22</a></div></div>
+<div><div class="glassdoor ratio-wide"><img src="img/nice-bariyer.webp" srcset="img/nice-bariyer-600.webp 600w, img/nice-bariyer.webp 800w" sizes="(max-width: 900px) 100vw, 50vw" alt="Otopark girişinde Nice kollu bariyer" width="800" height="600" fetchpriority="high"></div></div>
+</div>
+</section>
+<section class="sec"><div class="wrap">
+<div class="sec-head"><h2>Girişinize uygun Nice çözümü</h2><p>Yana kayar bahçe kapısı için Robus, araç girişleri için kollu bariyer.</p></div>
+<div class="pick">
+<article class="pick__card">
+<div class="pick__media"><img src="img/nice-robus.webp" alt="Nice Robus kapı motoru" width="1200" height="448" loading="lazy"></div>
+<div class="pick__body"><span class="pick__label">Yana kayar kapı motoru</span><h3>Nice Robus serisi</h3><p>Yoğun kullanım için akıllı ve sessiz motor serisi.</p>
+<div class="chips"><span class="chip"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3M12 12V8"/></svg>BlueBUS teknolojisi</span><span class="chip"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49M7.76 16.24a6 6 0 0 1 0-8.49M19.07 4.93a10 10 0 0 1 0 14.14M4.93 19.07a10 10 0 0 1 0-14.14"/></svg>Engel tanıma</span><span class="chip"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="3"/><path d="M6.5 8a2 2 0 0 0-1.9 1.46L2.1 18.5A2 2 0 0 0 4 21h16a2 2 0 0 0 1.93-2.54L19.4 9.5A2 2 0 0 0 17.48 8z"/></svg>400–1000 kg</span></div>
+<div class="btn-row"><a class="btn" href="nice-robus.html">Robus'u incele<svg class="i i--arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a><a class="btn btn--line" href="https://wa.me/905532092445?text=Merhaba%2C%20Nice%20Robus%20i%C3%A7in%20fiyat%20almak%20istiyorum." target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.030-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.450 4.44-9.880 9.89-9.880 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41z"/></svg>Fiyat al</a></div></div>
+</article>
+<article class="pick__card">
+<div class="pick__media"><img src="img/nice-bariyer.webp" alt="Nice bariyer" width="800" height="600" loading="lazy"></div>
+<div class="pick__body"><span class="pick__label">Site ve otopark girişleri</span><h3>Nice bariyerler</h3><p>Hızlı açılan Wide ve Bar serisi kollu bariyerler.</p>
+<div class="chips"><span class="chip"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0z"/><path d="m14.5 12.5 2-2M11.5 9.5l2-2M8.5 6.5l2-2M17.5 15.5l2-2"/></svg>3–9 m kol</span><span class="chip"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18h6M10 22h4"/><rect x="7" y="2" width="10" height="14" rx="5"/></svg>LED aydınlatmalı kol</span><span class="chip"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>HGS / OGS uyumlu</span></div>
+<div class="btn-row"><a class="btn" href="nicebariyer.html">Bariyerleri incele<svg class="i i--arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a><a class="btn btn--line" href="https://wa.me/905532092445?text=Merhaba%2C%20Nice%20bariyer%20i%C3%A7in%20ke%C5%9Fif%20istiyorum." target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.030-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.450 4.44-9.880 9.89-9.880 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41z"/></svg>Keşif iste</a></div></div>
+</article>
+</div>
+</div></section>
+<section class="cta-band">
+<div class="wrap cta-band__in">
+<div><h2>Nice motor ve bariyer servisi</h2><p>Bahçe kapısı motoru, bariyer kol değişimi, kumanda tanıtma ve anakart tamiri.</p></div>
+<div class="btn-row"><a class="btn btn--wa btn--lg" href="https://wa.me/905532092445?text=Merhaba%2C%20Nice%20%C3%BCr%C3%BCn%C3%BCm%20i%C3%A7in%20servis%20istiyorum." target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.030-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.450 4.44-9.880 9.89-9.880 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41z"/></svg>WhatsApp'tan servis iste</a><a class="btn btn--line btn--lg" href="tel:+902164711222"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Ara: 0216 471 12 22</a></div>
+</div>
+</section>
+</main>
+<footer class="ftr">
+<div class="wrap">
+<div class="ftr__grid">
+<div class="ftr__brand"><img src="img/logo.png" alt="Panaçılım Yapı Otomasyon" width="213" height="60" loading="lazy">
+<p>2002'den bu yana otomatik kapı, bariyer ve yangın kapısında satış, montaj, bakım ve onarım. Manusa Resmî Yetkili Bayi ve Servisi.</p></div>
+<div><h2>Ürünler</h2><ul>
+<li><a href="manusa.html">Otomatik kapılar</a></li>
+<li><a href="nice-robus.html">Bahçe kapısı motorları</a></li>
+<li><a href="nicebariyer.html">Kollu bariyerler</a></li>
+<li><a href="yanginkapilari.html">Yangın kapıları</a></li>
+<li><a href="teknikservis.html">Teknik servis</a></li></ul></div>
+<div><h2>Şirket</h2><ul>
+<li><a href="markalar.html">Markalar</a></li>
+<li><a href="kurumsal.html">Kurumsal</a></li>
+<li><a href="referanslar.html">Referanslar</a></li>
+<li><a href="iletisim.html">İletişim</a></li></ul></div>
+<div><h2>İletişim</h2>
+<address>Ferhatpaşa Mah. 9. Sok. No: 17/A<br>Ataşehir / İSTANBUL</address>
+<ul>
+<li><a href="https://www.google.com/maps/search/?api=1&amp;query=Ferhatpa%C5%9Fa%20Mah.%209.%20Sok.%20No%3A%2017/A%20Ata%C5%9Fehir%20%C4%B0stanbul%20Pana%C3%A7%C4%B1l%C4%B1m" target="_blank" rel="noopener">Yol tarifi al</a></li>
+<li><a href="tel:+902164711222">Tel: 0216 471 12 22</a></li>
+<li><a href="tel:+905532092445">Mobil: 0553 209 24 45</a></li>
+<li><a href="mailto:bilgi@panacilim.com.tr">bilgi@panacilim.com.tr</a></li></ul></div>
+</div>
+<div class="ftr__bottom"><span>© 2026 Panaçılım Yapı Otomasyon İnşaat Taahhüt San. Tic. Ltd. Şti.</span><span>Manusa · Nice · Ninz</span></div>
+</div>
+</footer>
+<div class="qbar" id="qbar" role="region" aria-label="Hızlı iletişim">
+<a class="btn btn--line" href="tel:+902164711222"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span><small>Ara</small>0216 471 12 22</span></a>
+<a class="btn btn--wa" href="https://wa.me/905532092445?text=Merhaba%2C%20Nice%20bah%C3%A7e%20kap%C4%B1s%C4%B1%20motoru%20/%20bariyer%20i%C3%A7in%20teklif%20almak%20istiyorum." target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.030-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.450 4.44-9.880 9.89-9.880 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41z"/></svg><span><small>WhatsApp</small>Teklif al</span></a>
+</div>
 
 </body>
-
 </html>
