@@ -1,3 +1,12 @@
+// Ortak sekme simgesi
+(function () {
+    const favicon = document.querySelector('link[rel="icon"]') || document.createElement('link');
+    favicon.rel = 'icon';
+    favicon.type = 'image/png';
+    favicon.href = 'img/seffaflogo.png?v=2';
+    document.head.appendChild(favicon);
+})();
+
 /* global.js - Header, Footer, Aktif Menü ve Popup (Sadece Index'te) */
 
 document.addEventListener("DOMContentLoaded", function () {
