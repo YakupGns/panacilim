@@ -663,3 +663,16 @@ body.menu-open .menu-btn .mb-o { display: none; }
 .visit__hours + .btn-row { margin-top: 1.75rem; }
 .ftr__hours { margin-top: .5rem; color: var(--text-2); font-size: .95rem; line-height: 1.6; }
 .ftr__note { margin-top: 1rem; max-width: 60rem; font-size: .8rem; line-height: 1.6; color: var(--text-3); }
+
+/* ---------- faq + region lists ---------- */
+.faq { max-width: 860px; border-top: 1px solid var(--line); }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { position: relative; cursor: pointer; list-style: none; padding: 1.3rem 2.75rem 1.3rem 0; font: 600 1.12rem/1.4 var(--f-display); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: .35rem; top: 1.05rem; font-size: 1.5rem; line-height: 1; color: var(--blue-hi); transition: transform var(--t) var(--ease); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq summary:focus-visible { outline: 2px solid var(--blue-hi); outline-offset: 4px; border-radius: 4px; }
+.faq details p { color: var(--text-2); max-width: 68ch; padding-bottom: 1.4rem; }
+.faq details a { color: var(--blue-hi); text-decoration: underline; text-underline-offset: 3px; }
+.h3-sub { font-size: 1.2rem; margin: 2rem 0 1rem; }
+.h3-sub:first-of-type { margin-top: 0; }
