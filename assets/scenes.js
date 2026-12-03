@@ -8,17 +8,23 @@
   var docEl = document.documentElement;
   var T = window.THREE;
   if (!T) {
-    /* three.js (~550 KB) loads only where the 3D scenes are worth it: not on touch
-       devices or data-saver connections, which keep the SVG posters. */
+    /* three.js (~550 KB, ~140 KB gzipped) is fetched on demand; data-saver
+       connections keep the SVG posters. On touch devices it waits for the page
+       load so it never competes with the first paint (the poster shows meanwhile). */
     var me = document.currentScript;
     var touch = window.matchMedia && matchMedia("(pointer: coarse)").matches;
     var saveData = navigator.connection && navigator.connection.saveData;
-    if (touch || saveData || !me) { docEl.classList.add("no-webgl"); return; }
-    var s = document.createElement("script");
-    s.src = me.src.replace(/assets\/scenes\.js.*$/, "vendor/three.min.js");
-    s.onload = main;
-    s.onerror = function () { docEl.classList.add("no-webgl"); };
-    document.head.appendChild(s);
+    if (saveData || !me) { docEl.classList.add("no-webgl"); return; }
+    var src = me.src.replace(/assets\/scenes\.js.*$/, "vendor/three.min.js");
+    var load3d = function () {
+      var s = document.createElement("script");
+      s.src = src;
+      s.onload = main;
+      s.onerror = function () { docEl.classList.add("no-webgl"); };
+      document.head.appendChild(s);
+    };
+    if (touch && document.readyState !== "complete") window.addEventListener("load", load3d, { once: true });
+    else load3d();
     return;
   }
 
