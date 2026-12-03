@@ -734,3 +734,7 @@ body.menu-open .menu-btn .mb-o { display: none; }
 .steps.is-live::after { background: var(--blue-hi); transform-origin: top; transform: scaleY(var(--p, 0)); }
 .steps.is-live li::before { position: relative; z-index: 1; background: var(--ink-2); transition: background-color var(--t) var(--ease), color var(--t) var(--ease), border-color var(--t) var(--ease); }
 .steps.is-live li.is-on::before { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+/* ---------- gizlilik: metin içi bağlantılar ---------- */
+.prose a { color: var(--text); }
+.prose > h3:first-child { margin-top: 0; }
