@@ -114,8 +114,12 @@ jobs:
             echo "$url -> $result"
             [ "$result" = "301 https://panacilim.com.tr/" ] || { echo "Unexpected redirect for $url"; exit 1; }
           done
-          result=$(curl --silent --max-time 30 --output /dev/null --write-out '%{http_code} %{redirect_url}' https://panacilim.com.tr/urunler)
+          # Clean URLs: /urunler is served directly, /urunler.html redirects to it
+          result=$(curl --silent --max-time 30 --output /dev/null --write-out '%{http_code}' https://panacilim.com.tr/urunler)
           echo "/urunler -> $result"
-          [ "$result" = "301 https://panacilim.com.tr/urunler.html" ] || { echo "Extensionless URL is not redirected"; exit 1; }
+          [ "$result" = "200" ] || { echo "Clean URL /urunler is not served"; exit 1; }
+          result=$(curl --silent --max-time 30 --output /dev/null --write-out '%{http_code} %{redirect_url}' https://panacilim.com.tr/urunler.html)
+          echo "/urunler.html -> $result"
+          [ "$result" = "301 https://panacilim.com.tr/urunler" ] || { echo "/urunler.html is not redirected to the clean URL"; exit 1; }
           status=$(curl --silent --max-time 30 --output /tmp/404.html --write-out '%{http_code}' https://panacilim.com.tr/olmayan-sayfa-kontrol)
           [ "$status" = "404" ] && grep -q "Sayfa bulunamadı" /tmp/404.html || { echo "Custom 404 page is not served"; exit 1; }
