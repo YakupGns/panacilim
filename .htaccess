@@ -7,4 +7,12 @@ RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteRule ^ https://panacilim.com.tr%{REQUEST_URI} [L,R=301]
 
+# Pages are served as name.html: send /urunler and /urunler/ there
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+?)/?$ /$1.html [L,R=301]
+
+# Removed pages
+RewriteRule ^kepenk(\.html)?$ /urunler.html [L,R=301]
+
 ErrorDocument 404 /404.html

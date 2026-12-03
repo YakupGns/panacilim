@@ -114,5 +114,8 @@ jobs:
             echo "$url -> $result"
             [ "$result" = "301 https://panacilim.com.tr/" ] || { echo "Unexpected redirect for $url"; exit 1; }
           done
+          result=$(curl --silent --max-time 30 --output /dev/null --write-out '%{http_code} %{redirect_url}' https://panacilim.com.tr/urunler)
+          echo "/urunler -> $result"
+          [ "$result" = "301 https://panacilim.com.tr/urunler.html" ] || { echo "Extensionless URL is not redirected"; exit 1; }
           status=$(curl --silent --max-time 30 --output /tmp/404.html --write-out '%{http_code}' https://panacilim.com.tr/olmayan-sayfa-kontrol)
           [ "$status" = "404" ] && grep -q "Sayfa bulunamadı" /tmp/404.html || { echo "Custom 404 page is not served"; exit 1; }
