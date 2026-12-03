@@ -208,7 +208,6 @@ body.menu-open .menu-btn .mb-o { display: none; }
 .door-hero__shade { position: absolute; inset: 0; pointer-events: none; background:
   linear-gradient(180deg, rgba(5, 10, 24, .7) 0%, rgba(5, 10, 24, 0) 22%),
   linear-gradient(0deg, rgba(5, 10, 24, .92) 0%, rgba(5, 10, 24, .55) 26%, rgba(5, 10, 24, 0) 52%); }
-.door-hero__flood { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(60% 70% at 50% 45%, #dfe8ff 0%, #6f93ff 45%, var(--ink) 100%); opacity: 0; }
 .door-hero__copy { position: absolute; left: 0; right: 0; bottom: 0; padding-bottom: clamp(2rem, 5vh, 4rem); z-index: 3; }
 .door-hero h1 { font-size: clamp(2.5rem, 1.2rem + 4.8vw, 5.4rem); max-width: 11ch; letter-spacing: -.035em; }
 .door-hero h1 .soft { color: var(--blue-hi); }
@@ -681,3 +680,32 @@ body.menu-open .menu-btn .mb-o { display: none; }
 .faq details a { color: var(--blue-hi); text-decoration: underline; text-underline-offset: 3px; }
 .h3-sub { font-size: 1.2rem; margin: 2rem 0 1rem; }
 .h3-sub:first-of-type { margin-top: 0; }
+
+/* ---------- critique fixes ---------- */
+/* paper sections: readable hours and a visible focus ring */
+.on-paper .visit__hours { color: var(--paper-text-2); }
+.on-paper .visit__hours strong { color: var(--paper-text); }
+.on-paper :focus-visible { outline-color: var(--blue-press); }
+/* footer links reach the 44px touch target */
+.ftr li a { min-height: 44px; }
+/* without WebGL the barrier button would do nothing */
+.no-webgl .barrier__toggle, .no-js .barrier__toggle, .no-webgl .doorbox .hint, .no-js .doorbox .hint { display: none; }
+/* less empty navy after the pinned hero */
+.after-door > .sec:first-child { padding-top: calc(var(--sec) * .6); }
+.door-hero h1 { max-width: 15ch; }
+/* spec rows say what the number means for the buyer */
+.duel__specs li > span em { display: block; font-style: normal; font-size: .82rem; color: var(--text-3); margin-top: .15rem; }
+/* service hotline: hours and the out-of-hours path sit with the number */
+.hotline__hours { display: block; margin-top: .6rem; font-size: .9rem; font-weight: 500; }
+.hotline-note { margin-top: .9rem; max-width: 40rem; color: var(--text-2); font-size: .95rem; line-height: 1.55; }
+/* grouped mobile sub menu */
+.mnav__label { grid-column: 1 / -1; padding: .35rem 0 .3rem; font-size: .8rem; font-weight: 600; color: var(--text-3); }
+/* FAQ topic groups */
+.faq-group { font-size: var(--fs-h3); margin: 3.5rem 0 .75rem; }
+.wrap > .faq-group:first-child { margin-top: 0; }
+/* guide: in-page contents and last-updated line */
+.toc { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.75rem; }
+.toc a { display: inline-flex; align-items: center; min-height: 44px; padding: .4rem .95rem; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--text); text-decoration: none; font-size: .92rem; transition: border-color var(--t-fast), background-color var(--t-fast); }
+.toc a:hover { border-color: var(--blue-hi); background: rgba(127, 162, 255, .08); }
+.updated { margin-top: 1rem; font-size: .85rem; color: var(--text-3); }
+[id] { scroll-margin-top: calc(var(--header-h) + 1rem); }

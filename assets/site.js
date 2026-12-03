@@ -24,9 +24,13 @@
   /* ---------- mobil menü ---------- */
   var mb = document.querySelector(".menu-btn");
   var mnav = document.getElementById("mnav");
+  /* while the menu is open, the page behind it is out of the tab order */
+  var behind = [document.getElementById("icerik"), document.querySelector(".ftr"), document.getElementById("qbar"), document.getElementById("toast")];
   function setMenu(open) {
     body.classList.toggle("menu-open", open);
     if (mb) { mb.setAttribute("aria-expanded", open ? "true" : "false"); mb.setAttribute("aria-label", open ? "Menüyü kapat" : "Menüyü aç"); }
+    behind.forEach(function (el) { if (el) { if (open) el.setAttribute("inert", ""); else el.removeAttribute("inert"); } });
+    if (open && mnav) { var first = mnav.querySelector("a"); if (first) first.focus({ preventScroll: true }); }
   }
   if (mb && mnav) {
     mb.addEventListener("click", function () { setMenu(!body.classList.contains("menu-open")); });
@@ -56,7 +60,7 @@
     });
   });
 
-  /* ---------- sayaçlar (gerçek rakamlar: 2002, 2000+, %99, 100/125 mm) ---------- */
+  /* ---------- sayaç: yalnız proje sayısı; yıl, ölçü ve oranlar sabit kalır ---------- */
   var counters = document.querySelectorAll("[data-count]");
   if (counters.length && hasGsap && !reduce && "IntersectionObserver" in window) {
     var cio = new IntersectionObserver(function (en) {
@@ -64,9 +68,8 @@
         if (!e.isIntersecting) return;
         cio.unobserve(e.target);
         var el = e.target, to = +el.getAttribute("data-count");
-        var from = el.hasAttribute("data-plain") ? to - 24 : 0;
-        var o = { v: from };
-        gsap.to(o, { v: to, duration: el.hasAttribute("data-plain") ? 1.4 : 1.8, ease: "expo.out", onUpdate: function () { el.textContent = Math.round(o.v); } });
+        var o = { v: Math.round(to * .6) };
+        gsap.to(o, { v: to, duration: 1.6, ease: "expo.out", onUpdate: function () { el.textContent = Math.round(o.v); } });
       });
     }, { threshold: .6 });
     [].forEach.call(counters, function (c) { cio.observe(c); });
@@ -89,33 +92,36 @@
   if (hasGsap && !reduce) {
     var enter = document.querySelectorAll("[data-enter]");
     var homeHero = document.querySelector(".door-hero");
+    /* content starts mostly visible, so a slow or throttled tab never shows a blank hero */
     if (homeHero) {
-      gsap.from(homeHero.querySelectorAll("[data-enter]"), { y: 28, autoAlpha: 0, duration: 1.1, ease: "expo.out", stagger: .12, delay: .35 });
+      gsap.from(homeHero.querySelectorAll("[data-enter]"), { y: 28, opacity: .25, duration: 1.1, ease: "expo.out", stagger: .12, delay: .2 });
     }
     var ph = document.querySelector(".phero[data-enter]");
     if (ph) {
       var parts = ph.querySelectorAll(".crumbs, h1, .lead, .chips, .btn-row");
-      gsap.from(parts, { y: 22, autoAlpha: 0, duration: .9, ease: "expo.out", stagger: .07, delay: .05 });
+      gsap.from(parts, { y: 18, opacity: .4, duration: .8, ease: "expo.out", stagger: .06 });
     }
   }
 
-  /* ---------- kış bakımı bildirimi (yalnız anasayfa) ---------- */
+  /* ---------- kış bakımı bildirimi (yalnız anasayfa, Kasım–Şubat) ---------- */
   var toast = document.getElementById("toast");
   if (toast) {
+    var month = new Date().getMonth(); /* 0 = Ocak */
+    var winter = month >= 10 || month <= 1;
     var closed = false;
-    try { closed = sessionStorage.getItem("kisKapali") === "1"; } catch (e) { }
-    if (!closed) {
-      /* gösteri bitince: ziyaretçi rakamlar bölümüne gelince bir kez belirir */
-      var trg = document.getElementById("rakamlar");
+    try { closed = localStorage.getItem("kisKapali") === String(new Date().getFullYear() - (month <= 1 ? 1 : 0)); } catch (e) { }
+    if (winter && !closed) {
+      /* servis bölümünden sonra, adres bölümüne gelince bir kez belirir */
+      var trg = document.getElementById("adres");
       if (trg && "IntersectionObserver" in window) {
         var tio = new IntersectionObserver(function (en) {
-          if (en[0].isIntersecting) { tio.disconnect(); setTimeout(function () { toast.classList.add("show"); }, 1200); }
-        });
+          if (en[0].isIntersecting) { tio.disconnect(); setTimeout(function () { toast.classList.add("show"); }, 800); }
+        }, { threshold: .3 });
         tio.observe(trg);
-      } else setTimeout(function () { toast.classList.add("show"); }, 9000);
+      }
       toast.querySelector(".toast__x").addEventListener("click", function () {
         toast.classList.remove("show");
-        try { sessionStorage.setItem("kisKapali", "1"); } catch (e) { }
+        try { localStorage.setItem("kisKapali", String(new Date().getFullYear() - (month <= 1 ? 1 : 0))); } catch (e) { }
       });
     } else toast.remove();
   }

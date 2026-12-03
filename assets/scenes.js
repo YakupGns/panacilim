@@ -3,12 +3,25 @@
       ve Manusa sayfasında küçük etkileşimli sürüm.
    2) Kollu bariyer: Nice bölümüne gelince kol kalkar.
    Tüm geometri kodla üretilir; model, görsel dosyası yok. WebGL yoksa SVG afiş kalır. */
-(function () {
+(function main() {
   "use strict";
-  var T = window.THREE;
-  if (!T) return;
-
   var docEl = document.documentElement;
+  var T = window.THREE;
+  if (!T) {
+    /* three.js (~550 KB) loads only where the 3D scenes are worth it: not on touch
+       devices or data-saver connections, which keep the SVG posters. */
+    var me = document.currentScript;
+    var touch = window.matchMedia && matchMedia("(pointer: coarse)").matches;
+    var saveData = navigator.connection && navigator.connection.saveData;
+    if (touch || saveData || !me) { docEl.classList.add("no-webgl"); return; }
+    var s = document.createElement("script");
+    s.src = me.src.replace(/assets\/scenes\.js.*$/, "vendor/three.min.js");
+    s.onload = main;
+    s.onerror = function () { docEl.classList.add("no-webgl"); };
+    document.head.appendChild(s);
+    return;
+  }
+
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var coarse = window.matchMedia && matchMedia("(pointer: coarse)").matches;
   var lowPower = coarse || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
@@ -411,20 +424,18 @@
     if (hasGsap && !reduce) {
       if (isHero) {
         var copy = host.querySelector(".door-hero__copy");
-        var flood = host.querySelector(".door-hero__flood");
         var cue = host.querySelector(".door-hero__scrollcue");
         var tl = gsap.timeline({
           scrollTrigger: {
-            trigger: host, start: "top top", end: coarse ? "+=135%" : "+=170%",
+            trigger: host, start: "top top", end: "+=90%",
             pin: true, scrub: .7, anticipatePin: 1,
             onUpdate: function (self) { st.p = self.progress; wake(); }
           }
         });
-        tl.to(copy, { autoAlpha: 0, y: -40, ease: "power1.in", duration: .16 }, 0)
-          .to(cue, { autoAlpha: 0, duration: .05 }, 0)
-          .fromTo(flood, { autoAlpha: 0 }, { autoAlpha: .55, ease: "power2.in", duration: .2 }, .66)
-          .to(flood, { autoAlpha: 0, duration: .14 }, .86)
-          .to(stage, { autoAlpha: 0, ease: "power1.in", duration: .12 }, .88)
+        /* copy and CTAs stay readable through the first third of the scroll */
+        tl.to(cue, { autoAlpha: 0, duration: .05 }, 0)
+          .to(copy, { autoAlpha: 0, y: -40, ease: "power1.in", duration: .2 }, .3)
+          .to(stage, { autoAlpha: 0, ease: "power1.in", duration: .14 }, .86)
           .to({}, { duration: .0001 }, 1);
         /* giriş: ışıklar yanar, kamera yaklaşır, kapı bir kez selam verir */
         gsap.to(st, { intro: 1, duration: 2.4, ease: "expo.out", delay: .15, onUpdate: wake });
