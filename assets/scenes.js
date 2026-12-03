@@ -67,6 +67,19 @@
     var dpr = Math.min(window.devicePixelRatio || 1, dprCap);
     var r = new T.WebGLRenderer({ canvas: canvas, antialias: dpr < 2, alpha: false, powerPreference: lowPower ? "low-power" : "high-performance" });
     r.setPixelRatio(dpr);
+    /* adaptive resolution: if the first busy frames run slow, step the pixel ratio down once */
+    var samples = 0, total = 0, prev = 0;
+    r.budget = function (now, w, h) {
+      if (samples < 0) return;
+      if (prev && now - prev < 100) { total += now - prev; samples++; }
+      prev = now;
+      if (samples >= 45) {
+        var slow = total / samples > Math.max(26, minFrame * 1.3);
+        samples = -1;
+        if (slow && r.getPixelRatio() > 1) { r.setPixelRatio(Math.max(1, r.getPixelRatio() - .5)); r.setSize(w, h, false); return true; }
+      }
+      return false;
+    };
     r.outputColorSpace = T.SRGBColorSpace;
     r.toneMapping = T.ACESFilmicToneMapping;
     r.toneMappingExposure = 1.05;
@@ -91,7 +104,8 @@
         var dt = Math.min((now - last) / 1000, .05); last = now;
         for (var i = 0; i < scenes.length; i++) {
           var s = scenes[i];
-          if (s.visible) { s.frame(dt, now / 1000); any = true; }
+          /* a scene returns false when nothing changed: the loop then sleeps until wake() */
+          if (s.visible && s.frame(dt, now / 1000) !== false) any = true;
         }
       } else any = true;
     }
@@ -122,7 +136,6 @@
     var scene = new T.Scene();
     scene.background = new T.Color(0x050a18);
     scene.fog = new T.Fog(0x050a18, 16, 34);
-    scene.environment = envFor(renderer);
     scene.environmentIntensity = .32;
 
     var camera = new T.PerspectiveCamera(36, 1, .05, 80);
@@ -310,6 +323,8 @@
       if (camera.view && camera.view.enabled) camera.clearViewOffset();
       camera.updateProjectionMatrix();
       measureCallouts();
+      lastKey = "";
+      wake();
     }
 
     /* 3B noktaya bağlı açıklamalar */
@@ -329,11 +344,18 @@
     }
     var cWindows = { sensor: [.03, .5], header: [.1, .5], leaf: [.18, .5], panel: [.26, .5] };
 
+    var lastKey = "";
     function frameFn(dt, time) {
+      if (!ready) return false;
       /* pointer parallax ve sensör algılama */
       st.px = lerp(st.px, st.tpx, Math.min(1, dt * 3));
       st.py = lerp(st.py, st.tpy, Math.min(1, dt * 3));
       st.presence = lerp(st.presence, st.presenceT, Math.min(1, dt * (st.presenceT > st.presence ? 5 : 2.2)));
+
+      /* nothing moved since the last frame (and the radar is not pulsing): keep the old frame */
+      var key = [st.p, st.intro, st.greet, st.inline, st.px, st.py, st.presence, st.presenceT, W, H].map(function (v) { return v.toFixed(4); }).join();
+      if (key === lastKey && st.presence < .001) return false;
+      lastKey = key;
 
       var p = st.p;
       var scrollOpen = isHero ? smooth(.03, .4, p) : st.inline;
@@ -372,6 +394,7 @@
       if (ox || oy) camera.setViewOffset(W, H, ox, oy, W, H); else if (camera.view && camera.view.enabled) camera.clearViewOffset();
 
       renderer.render(scene, camera);
+      if (renderer.budget(performance.now(), W, H)) lastKey = "";
 
       /* açıklamalar */
       if (cInfo.length) {
@@ -400,9 +423,24 @@
     scenes.push(api);
     watch(host, api);
 
-    /* ilk kare hazır olunca afişten tuvale geç */
-    frameFn(0, 0);
-    requestAnimationFrame(function () { host.classList.add("gl-ready"); });
+    /* shaders compile off the main thread where the browser allows it (a cold GPU
+       cache used to freeze the page for seconds on the first render); the SVG poster
+       stays up until then, and the first frame swaps poster for canvas */
+    var ready = false, onReady = [];
+    /* the environment map is built in its own task, after the geometry, so no single task blocks for long */
+    var compiled = new Promise(function (res) { setTimeout(res, 0); }).then(function () {
+      scene.environment = envFor(renderer);
+      return new Promise(function (res) { setTimeout(res, 0); });
+    }).then(function () {
+      return renderer.compileAsync ? renderer.compileAsync(scene, camera) : null;
+    });
+    compiled.catch(function () { }).then(function () {
+      ready = true;
+      frameFn(0, 0);
+      requestAnimationFrame(function () { host.classList.add("gl-ready"); });
+      onReady.forEach(function (fn) { fn(); });
+      wake();
+    });
 
     /* pointer: masaüstünde imleç kapıya yaklaşınca sensör algılar */
     if (!reduce) {
@@ -413,7 +451,9 @@
           var ny = (e.clientY - r.top) / r.height * 2 - 1;
           st.tpx = nx; st.tpy = -ny;
           st.presenceT = Math.abs(nx) < (portrait ? .5 : .26) && ny > -.75 ? 1 : 0;
+          wake();
         });
+        host.addEventListener("pointerleave", wake);
         host.addEventListener("pointerleave", function () { st.presenceT = 0; st.tpx = 0; st.tpy = 0; });
       }
       /* dokunmatik: dokununca kapı açılır, 2,4 sn sonra kapanır */
@@ -447,9 +487,11 @@
            created earlier by site.js are measured below its spacer */
         ScrollTrigger.refresh();
         /* giriş: ışıklar yanar, kamera yaklaşır, kapı bir kez selam verir */
-        gsap.to(st, { intro: 1, duration: 2.4, ease: "expo.out", delay: .15, onUpdate: wake });
-        gsap.timeline({ delay: 1.5 }).to(st, { greet: .22, duration: .9, ease: "power2.out", onUpdate: wake })
-          .to(st, { greet: 0, duration: 1.1, ease: "power2.inOut", onUpdate: wake }, "+=.35");
+        onReady.push(function () {
+          gsap.to(st, { intro: 1, duration: 2.4, ease: "expo.out", delay: .15, onUpdate: wake });
+          gsap.timeline({ delay: 1.5 }).to(st, { greet: .22, duration: .9, ease: "power2.out", onUpdate: wake })
+            .to(st, { greet: 0, duration: 1.1, ease: "power2.inOut", onUpdate: wake }, "+=.35");
+        });
       } else {
         gsap.to(st, {
           inline: 1, ease: "none",
@@ -607,7 +649,8 @@
   /* ---------- başlat ---------- */
   function init() {
     var hero = document.querySelector('[data-door="hero"]');
-    if (hero) DoorScene(hero, "hero");
+    /* own task: parsing three.js and building the scene no longer run back to back */
+    if (hero) setTimeout(function () { DoorScene(hero, "hero"); }, 0);
     function lazy(sel, fn) {
       [].forEach.call(document.querySelectorAll(sel), function (el) {
         if (!("IntersectionObserver" in window)) { fn(el); return; }
