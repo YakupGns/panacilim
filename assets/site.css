@@ -124,7 +124,7 @@ p { margin: 0; text-wrap: pretty; }
 
 /* ---------- header ---------- */
 .hdr { position: fixed; inset: 0 0 auto 0; z-index: 90; height: var(--header-h); transition: background-color var(--t) var(--ease), border-color var(--t), transform var(--t) var(--ease); border-bottom: 1px solid transparent; }
-.hdr.is-solid { background: rgba(5, 10, 24, .82); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); border-bottom-color: var(--line); }
+.hdr.is-solid, .no-js .hdr { background: rgba(5, 10, 24, .82); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); border-bottom-color: var(--line); }
 .hdr__in { height: 100%; display: flex; align-items: center; gap: 1.5rem; }
 .brand { display: flex; align-items: center; min-height: 44px; flex: none; }
 .brand img { width: 150px; height: auto; }
