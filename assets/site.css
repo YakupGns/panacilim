@@ -738,3 +738,13 @@ body.menu-open .menu-btn .mb-o { display: none; }
 /* ---------- gizlilik: metin içi bağlantılar ---------- */
 .prose a { color: var(--text); }
 .prose > h3:first-child { margin-top: 0; }
+
+/* ---------- sahadan: montaj fotoğrafları ---------- */
+.shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(.75rem, 1.6vw, 1.25rem); }
+@media (min-width: 640px) { .shots:not(.shots--2) { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1080px) { .shots:not(.shots--2) { grid-template-columns: repeat(5, 1fr); } }
+.shot { margin: 0; }
+.shot img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--r-m); border: 1px solid var(--line); background: var(--ink-3); }
+.shot figcaption { margin-top: .7rem; font-size: .9rem; line-height: 1.45; color: var(--text-2); }
+.shot figcaption b { display: block; color: var(--text); font-weight: 600; }
+.prose .shots { margin-top: 1.25rem; }
