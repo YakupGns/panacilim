@@ -744,7 +744,72 @@ body.menu-open .menu-btn .mb-o { display: none; }
 @media (min-width: 640px) { .shots:not(.shots--2) { grid-template-columns: repeat(3, 1fr); } }
 @media (min-width: 1080px) { .shots:not(.shots--2) { grid-template-columns: repeat(5, 1fr); } }
 .shot { margin: 0; }
-.shot img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--r-m); border: 1px solid var(--line); background: var(--ink-3); }
+.shot__media { display: block; aspect-ratio: 3 / 4; border-radius: var(--r-m); }
+.shot__media img { display: block; }
 .shot figcaption { margin-top: .7rem; font-size: .9rem; line-height: 1.45; color: var(--text-2); }
 .shot figcaption b { display: block; color: var(--text); font-weight: 600; }
 .prose .shots { margin-top: 1.25rem; }
+/* the leaves part one after another along a row, never more than ~.4s behind */
+.shots .shot:nth-child(2) .glassdoor::before, .shots .shot:nth-child(2) .glassdoor::after { transition-delay: 340ms; }
+.shots .shot:nth-child(3) .glassdoor::before, .shots .shot:nth-child(3) .glassdoor::after { transition-delay: 430ms; }
+.shots .shot:nth-child(4) .glassdoor::before, .shots .shot:nth-child(4) .glassdoor::after { transition-delay: 520ms; }
+.shots .shot:nth-child(5) .glassdoor::before, .shots .shot:nth-child(5) .glassdoor::after { transition-delay: 610ms; }
+
+/* ---------- bahçe kapısı: kaydırdıkça motorla raya kayarak kapanır ---------- */
+.gate { position: relative; margin-top: 1.5rem; aspect-ratio: 16 / 8; border-radius: var(--r-l); overflow: hidden; border: 1px solid var(--line); isolation: isolate;
+  background: linear-gradient(180deg, #0d1734 0%, #142247 58%, #1b2a52 76%, #0a1026 76%, #070c1e 100%); }
+.gate__wall { position: absolute; left: 0; width: 37%; bottom: 24%; height: 26%; background: linear-gradient(180deg, #33406a 0 9%, #26325a 9% 100%); }
+.gate__wall::after { content: ""; position: absolute; inset: 9% 0 0; background: repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), rgba(5, 10, 24, .35) calc(25% - 1px) 25%); }
+.gate__post { position: absolute; bottom: 24%; width: 3.2%; height: 50%; background: linear-gradient(90deg, #4a5784, #36426c); border-radius: 2px 2px 0 0; }
+.gate__post--l { left: 37%; }
+.gate__post--r { left: 92%; }
+.gate__lamp { position: absolute; left: 50%; bottom: 100%; width: 150%; aspect-ratio: 1.5; transform: translateX(-50%); border-radius: 999px 999px 2px 2px; background: #6b5320; transition: background-color 120ms, box-shadow 120ms; }
+.gate__cell { position: absolute; top: 58%; width: 80%; left: 10%; aspect-ratio: .8; border-radius: 2px; background: #1a2140; border: 1px solid rgba(150, 178, 255, .3); }
+.gate__beam { position: absolute; left: 40.2%; right: 8%; bottom: calc(24% + 50% * .38); height: 2px; background: repeating-linear-gradient(90deg, rgba(255, 92, 92, .9) 0 6px, transparent 6px 11px); opacity: 0; transition: opacity var(--t); }
+.gate__rail { position: absolute; left: 0; right: 5%; bottom: 23.2%; height: 1.2%; background: #5a6790; }
+.gate__leaf { position: absolute; left: 40.2%; width: 51.8%; bottom: 24.4%; height: 40%; z-index: 1;
+  border: 3px solid #b8c4dc; border-bottom-width: 5px;
+  background: repeating-linear-gradient(90deg, transparent 0 calc(8.333% - 4px), #b8c4dc calc(8.333% - 4px) 8.333%); }
+.gate__leaf::before { content: ""; position: absolute; left: 0; right: 0; top: 18%; height: 3px; background: #b8c4dc; }
+.gate__rack { position: absolute; left: 0; right: 0; bottom: -5px; height: 9%; min-height: 5px; background: repeating-linear-gradient(90deg, #8a95ad 0 3px, #5d6782 3px 6px); }
+.gate__motor { position: absolute; z-index: 2; left: 33.5%; bottom: 21%; width: 5.4%; height: 11%; border-radius: 4px 4px 2px 2px; background: linear-gradient(180deg, #eef1f7, #c9d1e2); box-shadow: 0 6px 14px rgba(0, 0, 0, .35); }
+.gate__motor::after { content: ""; position: absolute; right: 18%; top: 22%; width: 14%; aspect-ratio: 1; border-radius: 50%; background: var(--blue); }
+.gate__tag { position: absolute; z-index: 3; font-size: .78rem; font-weight: 600; line-height: 1; color: var(--text-2); white-space: nowrap; }
+.gate__tag::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: .4rem; border-radius: 50%; background: var(--blue-hi); vertical-align: middle; }
+.gate__tag--lamp { left: 41.5%; top: 17%; }
+.gate__tag--cell { right: 2.2%; top: 17%; }
+.gate__tag--motor { left: 20%; bottom: 8%; }
+.gate__tag--rack { left: 44%; bottom: 8%; }
+.gate__state { left: 1rem; }
+.gate.is-moving .gate__lamp { animation: gate-blink 520ms steps(1, end) infinite; }
+.gate.is-moving .gate__beam { opacity: .9; }
+.gate.is-moving .gate__state .barrier__led { background: #ffb020; box-shadow: 0 0 10px #ffb020; }
+.gate.is-open .gate__state .barrier__led { background: #39e27d; box-shadow: 0 0 10px #39e27d; }
+@keyframes gate-blink { 0% { background: #ffb020; box-shadow: 0 0 22px 6px rgba(255, 176, 32, .45); } 50% { background: #6b5320; box-shadow: none; } }
+@media (max-width: 640px) {
+  .gate { aspect-ratio: 4 / 3; }
+  .gate__tag { font-size: .7rem; }
+  .gate__tag--rack { left: 50%; }
+  .gate__state { top: .75rem; left: .75rem; font-size: .78rem; }
+}
+
+/* ---------- bakım takvimi: kaydırdıkça 12 ay dolar, bakım noktaları yanar ---------- */
+.plan { margin-top: 1.75rem; padding: clamp(1.25rem, 3vw, 1.75rem); border: 1px solid var(--line); border-radius: var(--r-l); background: var(--ink-2); display: grid; gap: 1.4rem; }
+.plan__row { display: grid; grid-template-columns: 1fr; gap: .7rem; align-items: center; }
+@media (min-width: 640px) { .plan__row { grid-template-columns: 9.5rem 1fr; gap: 1.25rem; } }
+.plan__name { font-weight: 600; color: var(--text); font-size: .98rem; line-height: 1.25; }
+.plan__name small { display: block; font-weight: 500; font-size: .85rem; color: var(--text-2); margin-top: .15rem; }
+.plan__track { position: relative; height: 18px; margin: 0 9px; }
+.plan__track::before, .plan__fill { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; border-radius: 2px; }
+.plan__track::before { background: var(--line-strong); }
+.plan__fill { background: var(--blue-hi); transform-origin: left center; transform: scaleX(var(--p, 1)); }
+.plan__track i { position: absolute; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--blue); border: 2px solid var(--blue-hi);
+  transition: background-color var(--t) var(--ease), border-color var(--t) var(--ease), transform var(--t) var(--ease); }
+.plan [data-m="0"] { left: 0; } .plan [data-m="3"] { left: 25%; } .plan [data-m="6"] { left: 50%; } .plan [data-m="9"] { left: 75%; } .plan [data-m="12"] { left: 100%; }
+.plan.is-live .plan__track i { background: var(--ink-2); border-color: var(--line-strong); transform: scale(.75); }
+.plan.is-live .plan__track i.is-on { background: var(--blue); border-color: var(--blue-hi); transform: scale(1); }
+.plan__row--axis { margin-top: -.6rem; }
+.plan__axis { position: relative; height: 1rem; margin: 0 9px; font-size: .8rem; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.plan__axis b { position: absolute; top: 0; font-weight: 500; transform: translateX(-50%); white-space: nowrap; }
+.plan__axis b[data-m="12"] { transform: translateX(-80%); }
+@media (max-width: 639px) { .plan__row--axis > span:first-child { display: none; } }

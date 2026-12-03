@@ -130,6 +130,44 @@
     });
   }
 
+  /* ---------- bahçe kapısı: kaydırdıkça motor kanadı raya sürer ---------- */
+  var gate = document.querySelector("[data-gate]");
+  if (gate && hasGsap && window.ScrollTrigger && !reduce) {
+    var gLeaf = gate.querySelector(".gate__leaf");
+    var gLabel = gate.querySelector(".gate__label");
+    var gIdle;
+    function gateState(p) {
+      gate.classList.add("is-moving");
+      clearTimeout(gIdle);
+      /* the lamp only blinks while the leaf is actually travelling */
+      gIdle = setTimeout(function () { gate.classList.remove("is-moving"); setLabel(); }, 220);
+      gate.classList.toggle("is-open", p < .02);
+      function setLabel() { gLabel.textContent = p < .02 ? "Açık" : p > .98 ? "Kapalı" : gate.classList.contains("is-moving") ? "Kapanıyor" : "Yarı açık"; }
+      setLabel();
+    }
+    gsap.timeline({ scrollTrigger: { trigger: gate, start: "top 82%", end: "top 22%", scrub: .6 } })
+      /* soft start and stop, like the motor's slow-start / slow-stop */
+      .fromTo(gLeaf, { xPercent: -100 }, { xPercent: 0, ease: "power1.inOut", duration: 1, onUpdate: function () { gateState(this.progress()); } });
+    gate.classList.add("is-open");
+    gLabel.textContent = "Açık";
+  }
+
+  /* ---------- bakım takvimi: kaydırdıkça 12 ay dolar, bakım noktaları yanar ---------- */
+  var plan = document.querySelector("[data-plan]");
+  if (plan && hasGsap && window.ScrollTrigger && !reduce) {
+    var marks = plan.querySelectorAll(".plan__track i");
+    plan.classList.add("is-live");
+    ScrollTrigger.create({
+      trigger: plan, start: "top 80%", end: "bottom 60%", scrub: .4,
+      onUpdate: function (self) {
+        var p = self.progress;
+        plan.style.setProperty("--p", p.toFixed(3));
+        for (var i = 0; i < marks.length; i++) marks[i].classList.toggle("is-on", p >= +marks[i].getAttribute("data-m") / 12 - .005);
+      }
+    });
+    plan.style.setProperty("--p", "0");
+  }
+
   /* ---------- hero girişi: bir kez, yüklemede ---------- */
   if (hasGsap && !reduce) {
     var enter = document.querySelectorAll("[data-enter]");
