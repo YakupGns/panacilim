@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://panacilim.com.tr/sitemap.xml
