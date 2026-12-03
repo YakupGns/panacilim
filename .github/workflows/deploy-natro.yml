@@ -56,6 +56,10 @@ jobs:
               if not raw_path:
                   continue
               path = Path(os.fsdecode(raw_path))
+              # The root .htaccess (redirects, 404 page) is the only dotfile we publish.
+              if path == Path(".htaccess") and path.is_file() and not path.is_symlink():
+                  files.append(path)
+                  continue
               if any(part.startswith(".") or "\r" in part or "\n" in part for part in path.parts):
                   continue
               if path.suffix.lower() in extensions and path.is_file() and not path.is_symlink():
@@ -101,3 +105,14 @@ jobs:
 
       - name: Check the public home page
         run: curl --fail --silent --show-error --location --retry 3 --max-time 30 --output /dev/null https://panacilim.com.tr/
+
+      - name: Check redirects and 404 page
+        run: |
+          set -eu
+          for url in http://panacilim.com.tr/ https://www.panacilim.com.tr/; do
+            result=$(curl --silent --max-time 30 --output /dev/null --write-out '%{http_code} %{redirect_url}' "$url")
+            echo "$url -> $result"
+            [ "$result" = "301 https://panacilim.com.tr/" ] || { echo "Unexpected redirect for $url"; exit 1; }
+          done
+          status=$(curl --silent --max-time 30 --output /tmp/404.html --write-out '%{http_code}' https://panacilim.com.tr/olmayan-sayfa-kontrol)
+          [ "$status" = "404" ] && grep -q "Sayfa bulunamadı" /tmp/404.html || { echo "Custom 404 page is not served"; exit 1; }
